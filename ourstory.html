@@ -1,0 +1,175 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Bean Cafe</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8ef;
+            color: #493326;
+            margin: 0;
+        }
+
+        nav {
+            background-color: #6b4530;
+            padding: 18px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        #story {
+            max-width: 850px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 32px;
+            color: #75452b;
+        }
+
+        .intro {
+            text-align: center;
+            color: #8b725f;
+            margin-bottom: 35px;
+        }
+
+        .timeline {
+            list-style: none;
+            padding-left: 20px;
+            border-left: 3px solid #c99568;
+        }
+
+        .timeline li {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+        }
+
+        .timeline img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .timeline h3 {
+            color: #9b623c;
+        }
+
+        .label {
+            color: #b47a4d;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .timeline p {
+            line-height: 1.6;
+        }
+
+        .timeline li:hover {
+            background-color: #fff0df;
+        }
+
+        @media (max-width: 600px) {
+            h2 {
+                font-size: 26px;
+            }
+
+            .timeline img {
+                height: 150px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <nav id="nav">
+        <a href="#story">Our Story</a>
+    </nav>
+
+    <section id="story">
+
+        <h2>Our Story</h2>
+
+        <p class="intro">
+            Every great cup of coffee has a beautiful story behind it.
+        </p>
+
+        <ol class="timeline">
+
+            <li>
+                <p class="label">STEP 1</p>
+                <h3>A Tiny Cart</h3>
+
+                <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800"
+                alt="Coffee">
+
+                <p>
+                    Mia and her friend Leo started with one cart and one
+                    coffee machine. They wanted a place where people could
+                    slow down for five minutes.
+                </p>
+            </li>
+
+            <li>
+                <p class="label">STEP 2</p>
+                <h3>A Real Shop</h3>
+
+                <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800"
+                alt="Coffee shop">
+
+                <p>
+                    Neighbours kept coming back, so Mia and Leo rented
+                    a small shop with four tables.
+                </p>
+            </li>
+
+            <li>
+                <p class="label">STEP 3</p>
+                <h3>Snacks From The Oven</h3>
+
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800"
+                alt="Fresh bread">
+
+                <p>
+                    Leo added croissants and muffins that smell great
+                    at breakfast time.
+                </p>
+            </li>
+
+            <li>
+                <p class="label">STEP 4</p>
+                <h3>A Website</h3>
+
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800"
+                alt="Cafe coffee">
+
+                <p>
+                    Customers asked for a menu they could read at home.
+                    Mia and Leo created a website for their cafe.
+                </p>
+            </li>
+
+        </ol>
+
+    </section>
+
+</body>
+</html>
+```
