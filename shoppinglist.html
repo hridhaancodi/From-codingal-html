@@ -1,0 +1,73 @@
+
+<html>
+<head>
+    <title>Shopping List</title>
+</head>
+
+<body>
+    
+
+    <h2>Add your shopping items here</h2>
+
+    <form id="myForm">
+        <input type="text" id="myInput">
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>Shopping List</h2>
+
+    <ul id="myList"></ul>
+     <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=300" width="200" alt="Apple">
+      <H5><b>Apples</b></H5>
+    <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300" width="200" alt="Oven">
+<h5><b>Rice</b></h5>
+    <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=300" width="200" alt="Milk">
+<h5><b>Milk</b></h5>
+    <script>
+
+        
+        var myForm = document.getElementById("myForm");
+        var myInput = document.getElementById("myInput");
+        var myItem = document.getElementById("myList");
+
+        
+        function createItem(inputItems) {
+
+            var li = document.createElement("li");
+
+            li.textContent = inputItems + " ";
+
+            
+            var deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "Delete";
+
+            
+            deleteButton.addEventListener("click", function() {
+                li.remove();
+            });
+
+            li.appendChild(deleteButton);
+
+            myItem.appendChild(li);
+        }
+
+        
+        myForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (myInput.value.trim() !== "") {
+
+                createItem(myInput.value);
+
+                myInput.value = "";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
