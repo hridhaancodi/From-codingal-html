@@ -28,3 +28,8 @@ footer { border-top: 1px solid var(--line); color: var(--muted); }
 .project:hover img { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12); }
 .project p { color: var(--muted); }
 .project .label { padding-left: 8px; border-left: 4px solid var(--orange); }
+.timeline li {padding: 0 0 24px 24px; border-left: 4px solid var(--orange); }
+.time li:nth-child(2) { border-color: #1f95f2;}
+.time li:nth-child(3) { border-color: #4aaf50;}
+.time li:nth-child(4) { border-color: #febf05;}
+.timeline p { margin : 0; color: var(--muted); }
