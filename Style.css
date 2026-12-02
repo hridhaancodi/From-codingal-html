@@ -33,3 +33,12 @@ footer { border-top: 1px solid var(--line); color: var(--muted); }
 .time li:nth-child(3) { border-color: #4aaf50;}
 .time li:nth-child(4) { border-color: #febf05;}
 .timeline p { margin : 0; color: var(--muted); }
+
+.filter-scratch .project:not(.scratch),
+.fitler-appinventor .project:not(.appinventor),
+.filter-web .project:not(.web) {display: none; }
+#filters button { margin: 0 8px 8px 0; padding: 6px 18px; background: var(--bg);
+border: 1px solid var(--line); border-radius: 9999px; border-color: var(--orange); font-weight: 600;}
+#filers button.active { background: var(--orange); border-color: var(--orange); color: #fff;}
+.link-btn { padding : 0; background:none;border: 0 ; color: var(--orange); font-weight:600;}
+.theme-btn { background:none; border: 1px solid var(--orange); border-radius: 8px; color: var(--orange); font-size: 0.9rem; font-weight: 600; padding: 4px 16px; }
