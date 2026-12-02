@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food & Drinks Menu</title>
+
+<style>
+
+
+:root {
+    --bg: #ffffff;
+    --text: #222222;
+    --muted: #777777;
+    --brand: #d9a77a;
+    --line: #dddddd;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+h1 {
+    text-align: center;
+}
+
+
+#filters {
+    text-align: center;
+    margin: 25px 0;
+}
+
+#filters button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: 1px solid var(--brand);
+    background: transparent;
+    color: var(--text);
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+#filters button.active {
+    background: var(--brand);
+    color: #ffffff;
+}
+
+
+
+#themeBtn {
+    display: block;
+    margin: 15px auto;
+    padding: 10px 20px;
+    border: none;
+    background: var(--brand);
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+
+#grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.project {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+}
+
+.project img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.project h5 {
+    font-size: 18px;
+}
+
+.project button {
+    padding: 10px 18px;
+    background: var(--brand);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+
+
+.filter-hot .project:not(.hot),
+.filter-cold .project:not(.cold),
+.filter-snacks .project:not(.snacks) {
+    display: none;
+}
+
+
+
+body.dark {
+    --bg: #1f1612;
+    --text: #ffffff;
+    --muted: #d4c8be;
+    --line: #5a4a3f;
+    --brand: #d9a77a;
+}
+
+body.dark #filters button.active {
+    color: #1f1612;
+}
+
+
+
+#detailsModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: var(--bg);
+    color: var(--text);
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+}
+
+.modal-content img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.closeBtn {
+    background: var(--brand);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Our Food & Drinks Menu</h1>
+
+
+
+<div id="filters">
+    <button class="active" onclick="filterMenu('all', this)">All</button>
+    <button onclick="filterMenu('hot', this)">Hot</button>
+    <button onclick="filterMenu('cold', this)">Cold</button>
+    <button onclick="filterMenu('snacks', this)">Snacks</button>
+</div>
+
+
+
+<button id="themeBtn">Night</button>
+
+
+
+<div id="grid">
+
+    <div class="project hot">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500" alt="Hot Coffee">
+        <h5>Hot Coffee</h5>
+        <button onclick="showDetails(this)" data-desc="Freshly brewed hot coffee, perfect for your morning.">Read More</button>
+    </div>
+
+    <div class="project cold">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500" alt="Cold Coffee">
+        <h5>Cold Coffee</h5>
+        <button onclick="showDetails(this)" data-desc="Refreshing iced coffee served chilled.">Read More</button>
+    </div>
+
+    <div class="project snacks">
+        <img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?w=500" alt="Fresh Sandwich">
+        <h5>Sandwich</h5>
+        <button onclick="showDetails(this)" data-desc="A delicious freshly prepared sandwich.">Read More</button>
+    </div>
+
+</div>
+
+
+
+<div id="detailsModal">
+    <div class="modal-content">
+        <h2 id="modalTitle"></h2>
+        <img id="modalImg" src="" alt="">
+        <p id="modalDesc"></p>
+        <button class="closeBtn" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+
+
+
+function filterMenu(category, button) {
+
+    document.getElementById('grid').className =
+        category === 'all' ? 'row' : 'row filter-' + category;
+
+    document.querySelector('#filters .active')
+        .classList.remove('active');
+
+    button.classList.add('active');
+}
+
+
+
+
+const themeBtn = document.getElementById('themeBtn');
+
+function applyTheme(dark) {
+
+    document.body.classList.toggle('dark', dark);
+
+    themeBtn.textContent = dark ? 'Day' : 'Night';
+}
+
+applyTheme(localStorage.getItem('theme') === 'dark');
+
+themeBtn.addEventListener('click', function() {
+
+    const dark = !document.body.classList.contains('dark');
+
+    applyTheme(dark);
+
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+
+});
+
+
+
+
+function showDetails(button) {
+
+    const item = button.parentElement;
+
+    document.getElementById('modalTitle').textContent =
+        item.querySelector('h5').textContent;
+
+    document.getElementById('modalImg').src =
+        item.querySelector('img').src;
+
+    document.getElementById('modalImg').alt =
+        item.querySelector('img').alt;
+
+    document.getElementById('modalDesc').textContent =
+        button.dataset.desc;
+
+    document.getElementById('detailsModal').style.display = 'flex';
+}
+
+
+
+
+function closeModal() {
+
+    document.getElementById('detailsModal').style.display = 'none';
+
+}
+
+</script>
+
+</body>
+</html>
