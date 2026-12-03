@@ -26,5 +26,10 @@ themeBtn.addEventListener('click', function () {
     applyTheme(dark);
     localStorage.setItem('theme', dark ? 'dark' : 'light');
 });
+const MY_EMAIL = 'your.email@example.com';
+const form = document.getElementById('form');
+const nameBox = document.getElementById('name');
+const emailBox = document.getElementById('email');
+const messageBox = document.getElementById('message');
 
 document.getElementById('year').textContent = new Date().getFullYear();

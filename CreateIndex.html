@@ -86,11 +86,9 @@
                     class="img-fluid"
                     alt="Cody, a smiling student with glasses and curly hair in front of a purple shape">
             </div>
-
         </div>
     </div>
 </header>
-
 
     <section id="about" class="py-5">
       <div class="container">
@@ -113,8 +111,8 @@
             <ol class="timeline list-unstyled">
               <li><p class="label mb-1">Step 1</p><h5>Scratch</h5><p>Snapped blocks together to make my own Pacman game.</p></li>
               <li><p class="label mb-1">Step 2</p><h5>App Invertor</h5><p>Built a app</p></li>
-              <li><p class="label mb-1">Step 1</p><h5>Html and CSS</h5><p>Built web pages and headings</p></li>
-              <li><p class="label mb-1">Step 1</p><h5>Scratch</h5><p>make pacges and make buttons functions </p></li>
+              <li><p class="label mb-1">Step 3</p><h5>Html and CSS</h5><p>Built web pages and headings</p></li>
+              <li><p class="label mb-1">Step 4</p><h5>Javascript</h5><p>make pacges and make buttons functions </p></li>
             </ol>
           </div>
         </div>
@@ -127,19 +125,44 @@
         <div class="col-md-3 mb-3"><p class="label">Projects</p></div>
         <div class="col-md-9">
           <h2 class="mb-4">Things I have built</h2>
+          <div id="filters" class="mb-4">
+            <button class="active" onclick="filterProjects('all', this)">All</button>
+            <button onclick="filterProjects('scratch', this)">Scratch</button>
+             <button onclick="filterProjects('appinventor', this)">App Inventor</button>
+             <button onclick="filterProjects('web', this)">Web</button>
+          </div>
           <div class="row">
             <div class="col-md-6 project scratch">
               <img src="pacman.jpg" class="img-fluid mb-3" alt="Pacman game in Scratch: Pacman, pills and three ghosts, with block that changes the score and lives" loading="lazy">
               <p class="label mb-1">Game &middot; Scratch</p>
               <h5>Pacman</h5>
               <p>Problem: I wanted a game I could paly with my friends. Fix: Pacman maze  where pills add to the score and three ghost cost me lives. Resul: my whole class plays it.</p>
+              <button class="link-btn" data-toggle="modal" data-target="#modal" onclisck="showDetails(this)"
+                data-desc="sensing bounces him off the blue walls. Each pill adds to Score and dissappears. The ghosts
+              glide around and every catch costs a life.">Read more</button>"
             </div>
-
+             <div class="col-md-6 mb-5 project appinventor">
+              <img src="" class="img-fluid mb-3" alt="My Animal Safari pace: a navbar with Forest, Ocean and Desert links above a green Forest slid with arrows and dots" loading="lazy">
+              <p class="label mb-1">Page &middot; HTML, CSS, Bootstrap</p>
+              <h5>My Animal Safari</h5>
+              <p>Problem: my animal facts sat on one long page. Fix: a slideshow of three habitants and a menu the=at follows me down the page. Result: friends find each habitat in one tap.</p>
+              <button class="link-btn" data-toggle="modal" data-target="#modal"
+              onclick="showDetails(this)" data-desc="Made with a bootstrap carousel (slides, dot indicators and Previous and Next arrows) and a Scrollspy navbar that links to each habitat section by id.">Read more</button>
+             </div>
+             <div class="col-md-6 mb-5 project web">
+              <img src="" class="img-fluid mb-3" alt="To-Do List app: a text box Add button above a list of tasks, each with a Delete button" loading="lazy">
+              <p class="label mb-1">App &middot; HTML, Javascript</p>
+              <h5>To-Do List App</h5>
+              <p>Problem: Iforget my homework tasks. Fix: a list where I type a task, press Add, and press Delete when it is done. Resu,t: I finish my list every evening.</p>
+             <button class="link-btn" data-toggle="modal" data-target="#modal"
+              onclick="showDetails(this)" data-desc="Made whith HTML and Javascript. A form submit event adds the task, preventDefault stops the page reloading, and a delete function removes the task from the list.">Read more</button>
+             </div>
           </div>
         </div>
       </div>
      </div>
     </section>
+    <ection id=""
   </main>
   <script src="script1.js">
 
