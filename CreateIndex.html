@@ -38,7 +38,7 @@
 </head>
 <body>
 
-  <!-- navbar. theme button -->
+  
   <nav id="nav" class="navbar navbar-expand-lg navbar-light fixed-top">
     <div class="container">
       <a class="navbar-brand" href="#home">Cody</a>
@@ -89,7 +89,7 @@
         </div>
     </div>
 </header>
-
+<body>
     <section id="about" class="py-5">
       <div class="container">
         <div class="row rule pt-4">
@@ -162,9 +162,53 @@
       </div>
      </div>
     </section>
-    <ection id=""
+<section id="contact" class="py-5">
+      <div class="container">
+        <div class="row rule pt-4">
+          <div class="col-md-3 mb-3"><p class="label">Contact</p></div>
+          <div class="col-md-9">
+            <h2 class="mb-3">Say hello</h2>
+            <p class="mb-4">Want to ask a question or share an idea? <strong>How it works:</strong> 1. Fill in the form. 2. Press Send message. 3. Your email app opens with your message ready. Press send there and it reaches me. This page never stores what you type.</p>
+            <form id="form" class="col-lg-8 px-0" novalidate>
+              <div class="form-group">
+                <label for="name" class="label">Name</label>
+                <input class="form-control" id="name">
+                <div class="invalid-feedback">Enter at least 2 letters.</div>
+              </div>
+              <div class="form-group">
+                <label for="email" class="label">Email</label>
+                <input class="form-control" id="email">
+                <div class="invalid-feedback">Enter a valid email address.</div>
+              </div>
+              <div class="form-group">
+                <label for="message" class="label">Message</label>
+                <textarea class="form-control" id="message" rows="3"></textarea>
+                <div class="invalid-feedback">Write at least 10 characters.</div>
+              </div>
+              <button class="btn btn-primary">Send message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <script src="script1.js">
+  <footer class="py-4 text-center">&copy; <span id="year"></span> Cody. Built with HTML, CSS, Bootstrap and JavaScript.</footer>
+  <div class="modal fade" id="modal" tabindex="-1" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document"><div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle"></h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" class="img-fluid mb-3" alt="">
+        <p id="modalDesc" class="mb-0"></p>
+      </div>
+    </div></div>
+  </div>
 
- </script>
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script1.js"></script>
+</body>
+</html>
 
